@@ -1,0 +1,21 @@
+{
+  "name": "crowdpulse",
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "lsof -ti:4000,3001,3002 | xargs kill -9 2>/dev/null || true",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "openai": "^6.39.0",
+    "turbo": "^2.5.3",
+    "typescript": "^5.8.3"
+  }
+}

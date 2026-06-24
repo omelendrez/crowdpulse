@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "title": "CrowdPulse",
+    "subtitle": "React to the 2026 FIFA World Cup",
+    "heroesTitle": "Heroes Arena",
+    "villainsTitle": "Villains Arena",
+    "totalReactions": "{count} reactions",
+    "viewCharacter": "React now"
+  },
+  "character": {
+    "totalReactions": "Total reactions",
+    "backToHome": "Back",
+    "share": "Share",
+    "reactions": {
+      "heroLabel": "Love",
+      "villainLabel": "Hate",
+      "hearts": "Hearts",
+      "flowers": "Flowers",
+      "crowns": "Crowns",
+      "confetti": "Confetti",
+      "tomatoes": "Tomatoes",
+      "slime": "Slime",
+      "eggs": "Eggs",
+      "boos": "Boos"
+    },
+    "sentiment": {
+      "crowd": "Community verdict",
+      "love": "love",
+      "hate": "hate",
+      "needMore": "{count} more reactions to flip",
+      "verdict": {
+        "hero": "Hero",
+        "villain": "Villain",
+        "contested": "Contested"
+      }
+    },
+    "arenaFlip": {
+      "toVillain": "The crowd has spoken — moved to Villains!",
+      "toHero": "Redemption! The crowd moved them to Heroes!"
+    }
+  }
+}

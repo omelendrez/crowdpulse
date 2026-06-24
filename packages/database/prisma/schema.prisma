@@ -1,0 +1,85 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id               String                 @id @default(cuid())
+  slug             String                 @unique
+  imageUrl         String
+  arena            Arena
+  active           Boolean                @default(true)
+  arenaLocked      Boolean                @default(false)
+  featuredAt       DateTime?
+  translations     CharacterTranslation[]
+  reactions        Reaction[]
+  rankingSnapshots RankingSnapshot[]
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+}
+
+model CharacterTranslation {
+  id          String    @id @default(cuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  locale      String
+  slug        String
+  name        String
+  description String?
+
+  @@unique([characterId, locale])
+  @@unique([locale, slug])
+}
+
+model Reaction {
+  id          String       @id @default(cuid())
+  characterId String
+  character   Character    @relation(fields: [characterId], references: [id])
+  type        ReactionType
+  count       Int          @default(1)
+  ip          String
+  createdAt   DateTime     @default(now())
+
+  @@index([characterId, type])
+  @@index([ip, createdAt])
+}
+
+model RankingSnapshot {
+  id          String        @id @default(cuid())
+  characterId String
+  character   Character     @relation(fields: [characterId], references: [id])
+  window      RankingWindow
+  score       Int
+  rank        Int?
+  snapshotAt  DateTime      @default(now())
+
+  @@index([window, score])
+  @@index([characterId, window])
+}
+
+enum Arena {
+  hero
+  villain
+}
+
+enum ReactionType {
+  hearts
+  flowers
+  crowns
+  confetti
+  tomatoes
+  slime
+  eggs
+  boos
+}
+
+enum RankingWindow {
+  daily
+  weekly
+  allTime
+}

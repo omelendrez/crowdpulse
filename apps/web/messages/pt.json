@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Início"
+  },
+  "home": {
+    "title": "CrowdPulse",
+    "subtitle": "Reaja à Copa do Mundo FIFA 2026",
+    "heroesTitle": "Arena dos Heróis",
+    "villainsTitle": "Arena dos Vilões",
+    "totalReactions": "{count} reações",
+    "viewCharacter": "Reagir agora"
+  },
+  "character": {
+    "totalReactions": "Total de reações",
+    "backToHome": "Voltar",
+    "share": "Compartilhar",
+    "reactions": {
+      "heroLabel": "Amor",
+      "villainLabel": "Ódio",
+      "hearts": "Corações",
+      "flowers": "Flores",
+      "crowns": "Coroas",
+      "confetti": "Confete",
+      "tomatoes": "Tomates",
+      "slime": "Gosma",
+      "eggs": "Ovos",
+      "boos": "Vaias"
+    },
+    "sentiment": {
+      "crowd": "Veredicto da comunidade",
+      "love": "amor",
+      "hate": "ódio",
+      "needMore": "Mais {count} reações para mudar",
+      "verdict": {
+        "hero": "Herói",
+        "villain": "Vilão",
+        "contested": "Disputado"
+      }
+    },
+    "arenaFlip": {
+      "toVillain": "A multidão decidiu — passou para Vilões!",
+      "toHero": "Redenção! A multidão o moveu para Heróis!"
+    }
+  }
+}
